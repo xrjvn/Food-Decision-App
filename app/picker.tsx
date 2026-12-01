@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { DibsArt } from "./dibs-art";
+import { DibsInstall } from "./dibs-install";
 import { showPriceGuide, splitDisplayName } from "./dibs-display";
 import { DibsHero, DibsSheet, InfoIcon, priceHelp } from "./dibs";
 import { cravings, diets, proteinPerDollar } from "./meals";
@@ -46,7 +47,7 @@ function Pick({ spot, primary, usingLocation, onTap, budget, onSkip }: {
     mainProtein,
     calories === undefined ? undefined : `${calories} cal`,
     proteinGrams === undefined ? undefined : `${proteinGrams} g protein`,
-    proteinValue === undefined ? undefined : `${proteinValue.toFixed(1)} g protein per $`,
+    proteinValue === undefined ? undefined : `${proteinValue.toFixed(1)} g protein per dollar`,
   ].filter(Boolean).join(" · ");
   const price = money.format(spot.total / 100);
   const menuHref = spot.menu;
@@ -302,12 +303,23 @@ export default function DibsPicker() {
         return (
           <li key={spot.id}>
             <DibsArt small meal={mealName} craving={spot.selectedMeal?.craving} cuisine={spot.cuisine} />
-            <div>
-              <strong>{splitDisplayName(spot.name).title}</strong> · {splitDisplayName(mealName).title}
-              {" · "}{money.format(spot.total / 100)}{spot.usesPerPersonPrice ? " per person" : ""}
-              {" · "}approx. {spot.walkMinutes} min walk
-              {spot.usesDeliveryAppPrice && " · Delivery-app price, likely lower in store."}
+            <div className="dibs-match-details">
+              <div className="dibs-match-names">
+                <strong>{splitDisplayName(spot.name).title}</strong>
+                <span>{splitDisplayName(mealName).title}</span>
+              </div>
+              <div className="dibs-match-chips">
+                <span className="dibs-match-walk">~{spot.walkMinutes} min walk</span>
+                {spot.usesDeliveryAppPrice && <button className="dibs-delivery-button" type="button"
+                  aria-label="Delivery price, how prices work" onClick={showPriceGuide}>
+                  <span><InfoIcon /> Delivery price</span>
+                </button>}
+              </div>
             </div>
+            <span className="dibs-match-amount">
+              <strong>{money.format(spot.total / 100)}</strong>
+              {spot.usesPerPersonPrice && <small>per person</small>}
+            </span>
           </li>
         );
       })}
@@ -418,8 +430,14 @@ export default function DibsPicker() {
               <div className="alternates">{unknownHoursPicks.map((spot, i) => <Pick key={spot.id} spot={spot} usingLocation={Boolean(distances)} onTap={(type) => logTap(type, spot, matches.length + i + 1)} />)}</div>
             </section>
           )}
-          {(top || unknownHoursPicks.length > 0) && <p className="footnote">Check with the restaurant for current prices and holiday hours. Approximate walk times use straight-line distances adjusted for detours. Location data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>}
-          {pilotLoggingEnabled && <p className="footnote">Anonymous usage stats. Your location is never stored.</p>}
+          <footer className="dibs-footer">
+            <DibsInstall />
+            {(top || unknownHoursPicks.length > 0) && <>
+              <p>Check with the restaurant for current prices and holiday hours. Walk times are approximate and use straight-line distances adjusted for detours.</p>
+              <a href="https://www.openstreetmap.org/copyright">Location data © OpenStreetMap contributors</a>
+            </>}
+            {pilotLoggingEnabled && <p>Anonymous usage stats. Your location is never stored.</p>}
+          </footer>
         </section>
       </div>
     </main>

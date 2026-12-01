@@ -243,3 +243,32 @@ body:has(.design-d) { background: var(--dibs-shell, #fff6ec); }
   border-radius: 99px; font-weight: 800; text-decoration: none;
 }
 .dibs-detail-actions small { font-size: .78rem; font-weight: 400; }
+
+#dibs-results li { align-items: start; gap: 8px; padding: 7px 0; }
+#dibs-results li > .dibs-art { margin-top: 2px; }
+.dibs-match-details { flex: 1; min-width: 0; }
+.dibs-match-names { display: grid; gap: 2px; line-height: 1.23; }
+.dibs-match-names > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dibs-match-names > span { font-size: .875rem; color: var(--muted); }
+.dibs-match-amount { flex: 0 0 auto; text-align: right; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.dibs-match-amount small { display: block; margin-top: 2px; color: var(--muted); font-size: .72rem; }
+.dibs-match-chips { display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; min-height: 26px; }
+.dibs-match-walk { display: inline-block; border-radius: 99px; padding: 3px 6px; background: #f8ede7; font-size: .72rem; font-weight: 650; white-space: nowrap; }
+.dibs-match-chips .dibs-delivery-button { font-size: .72rem; }
+.design-d .alternates { grid-auto-columns: calc((100% - 34px) / 2); }
+.design-d .dibs-mini-trigger { grid-template-rows: auto 2.4em 2.4em auto 1.5em; }
+.dibs-mini-name {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; white-space: normal;
+}
+.dibs-footer { margin-top: 20px; padding: 13px 0 0; border-top: 1px solid #e3cfc2; color: var(--muted); font-size: .875rem; }
+.dibs-footer p { line-height: 1.45; }
+.dibs-footer > a {
+  display: inline-flex; align-items: center; min-height: 44px; border-radius: 10px;
+  color: var(--ink); font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.dibs-install-hint {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding: 6px 8px 6px 12px;
+  background: #ffe5d2; border-radius: 18px; color: var(--ink);
+}
+.design-d .dibs-install-hint button { min-width: 44px; min-height: 44px; font-size: 1.25rem; }
