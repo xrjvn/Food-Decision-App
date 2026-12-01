@@ -15,6 +15,7 @@ export type Mood = typeof moods[number];
 
 type Spot = RankingSpot & {
   area: string;
+  cuisine: string;
   menu: string | null;
   address?: string;
   priceSnapshotDate: string | null;
@@ -39,9 +40,9 @@ export const spots: readonly Spot[] = catalogue
   .map(({
     latitude, longitude, typical_meal_pre_tax_price_cents, deal,
     cheapest_meal, cheapest_meal_pre_tax_price_cents,
-    id, name, meal, area, address, moods, menu, hours, hours_unknown, deliveryAppPrice, serves, price_snapshot_date,
+    id, name, meal, area, cuisine, address, moods, menu, hours, hours_unknown, deliveryAppPrice, serves, price_snapshot_date,
   }) => ({
-    id, name, meal, area, address, moods, menu, hours, serves, deliveryAppPrice,
+    id, name, meal, area, cuisine, address, moods, menu, hours, serves, deliveryAppPrice,
     priceSnapshotDate: price_snapshot_date,
     mealOptions: mealsByRestaurant.get(id),
     hoursUnknown: hours_unknown ?? hours.length === 0,
