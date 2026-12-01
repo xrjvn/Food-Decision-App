@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "dibs-offline-";
-const CACHE_NAME = CACHE_PREFIX + "v1";
+const CACHE_NAME = CACHE_PREFIX + "v2";
 const OFFLINE_PAGE = "/offline.html";
 
 self.addEventListener("install", (event) => {
@@ -29,6 +29,10 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith(fetch(request).catch(async () => {
     const cache = await caches.open(CACHE_NAME);
-    return (await cache.match(OFFLINE_PAGE)) ?? Response.error();
+    const fallback = await cache.match(OFFLINE_PAGE);
+    if (!fallback) return Response.error();
+    // Some static hosts redirect the .html URL. A fresh response lets the worker
+    // return the cached HTML to a navigation even when its redirect mode is manual.
+    return new Response(fallback.body, { headers: { "Content-Type": "text/html; charset=utf-8" } });
   }));
 });
